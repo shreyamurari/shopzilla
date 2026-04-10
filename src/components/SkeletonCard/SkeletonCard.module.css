@@ -1,0 +1,17 @@
+/* src/components/SkeletonCard/SkeletonCard.module.css */
+.card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.img { height: 220px; }
+.body { padding: 14px; }
+.line {
+  height: 12px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+.short  { width: 40%; }
+.medium { width: 60%; }
+.long   { width: 90%; }

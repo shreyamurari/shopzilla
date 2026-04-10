@@ -1,0 +1,66 @@
+/* src/components/Filters/Filters.module.css */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  position: sticky;
+  top: calc(var(--nav) + 36px + 12px);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.title { font-size: 16px; font-weight: 600; }
+.clearBtn {
+  font-size: 13px;
+  color: var(--accent2);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font);
+  font-weight: 500;
+}
+.clearBtn:hover { opacity: .7; }
+
+.section {
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.sectionLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin-bottom: 12px;
+}
+
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  cursor: pointer;
+}
+.opt input { accent-color: var(--accent2); cursor: pointer; }
+.optLabel { font-size: 14px; cursor: pointer; }
+
+.priceDisplay {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text3);
+  margin-top: 6px;
+}
+.priceValue { color: var(--text); font-weight: 500; }

@@ -1,0 +1,94 @@
+/* src/pages/Orders/Orders.module.css */
+.page { padding: 24px; max-width: 900px; margin: 0 auto; }
+.title { font-size: 24px; font-weight: 600; margin-bottom: 28px; }
+
+.orderCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.orderHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface2);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.orderId   { font-size: 14px; font-weight: 600; margin-right: 12px; }
+.orderDate { font-size: 13px; color: var(--text3); }
+
+.status {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+.green  { background: var(--green-bg);  color: var(--green); }
+.blue   { background: var(--blue-bg);   color: var(--blue); }
+.gold   { background: var(--gold-bg);   color: var(--gold); }
+.red    { background: #fef2f2; color: #c0392b; }
+
+.orderItems { padding: 16px 20px; }
+.orderItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.orderItem:last-child { border-bottom: none; }
+.itemEmoji { font-size: 24px; }
+.itemName  { flex: 1; font-weight: 500; }
+.itemQty   { color: var(--text3); }
+.itemPrice { font-weight: 600; min-width: 80px; text-align: right; }
+
+.orderFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.totalLabel { font-size: 15px; color: var(--text2); }
+.totalLabel strong { color: var(--text); font-size: 17px; }
+
+.orderActions { display: flex; gap: 10px; }
+.trackBtn, .invoiceBtn {
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .2s;
+  font-family: var(--font);
+}
+.trackBtn   { background: var(--accent2); color: #fff; border: none; }
+.trackBtn:hover { background: var(--accent); }
+.invoiceBtn { background: transparent; border: 1px solid var(--border2); color: var(--text2); }
+.invoiceBtn:hover { background: var(--surface2); }
+
+/* Empty */
+.empty { text-align: center; padding: 80px 24px; }
+.emptyIcon { font-size: 72px; margin-bottom: 16px; opacity: .4; }
+.empty h2  { font-size: 22px; font-weight: 600; margin-bottom: 8px; }
+.empty p   { font-size: 15px; color: var(--text2); margin-bottom: 24px; }
+.shopBtn {
+  display: inline-block;
+  background: var(--accent2);
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 500;
+  transition: background .2s;
+}
+.shopBtn:hover { background: var(--accent); }

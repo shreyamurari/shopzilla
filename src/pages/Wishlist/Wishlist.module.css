@@ -1,0 +1,50 @@
+/* src/pages/Wishlist/Wishlist.module.css */
+.page { padding: 24px; max-width: 1400px; margin: 0 auto; }
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.header h1 { font-size: 24px; font-weight: 600; }
+.header h1 span { color: var(--text3); font-weight: 400; }
+
+.addAllBtn {
+  background: var(--accent2);
+  color: #fff;
+  border: none;
+  padding: 11px 24px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .2s;
+  font-family: var(--font);
+}
+.addAllBtn:hover { background: var(--accent); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* Empty */
+.empty { text-align: center; padding: 80px 24px; max-width: 480px; margin: 0 auto; }
+.emptyIcon { font-size: 80px; margin-bottom: 16px; opacity: .4; }
+.empty h2  { font-size: 24px; font-weight: 600; margin-bottom: 8px; }
+.empty p   { font-size: 15px; color: var(--text2); margin-bottom: 24px; line-height: 1.6; }
+.shopBtn {
+  display: inline-block;
+  background: var(--accent2);
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 500;
+  transition: background .2s;
+}
+.shopBtn:hover { background: var(--accent); }
