@@ -18,25 +18,42 @@ const Navbar = () => {
   const wishCount   = useSelector(selectWishlistCount);
   const currentUser = useSelector(selectCurrentUser);
 
-  const [query, setQuery]           = useState('');
+  const [query,        setQuery]    = useState('');
   const [showUserMenu, setUserMenu] = useState(false);
   const [activeCategory, setActive] = useState('All');
 
-  // Debounce search — fires 350ms after user stops typing
+  // ── Debounced search (350ms) ───────────────────────────────────────────
   const debouncedQuery = useDebounce(query, 350);
+
   React.useEffect(() => {
     if (debouncedQuery.trim().length >= 2) {
+      // User typed a real query → update Redux + navigate to search page
       dispatch(setSearchQuery(debouncedQuery));
       navigate('/search');
+    } else if (debouncedQuery.trim() === '') {
+      // Input was cleared → reset searchQuery in Redux so Listing/Home shows ALL products
+      dispatch(setSearchQuery(''));
+      // Only redirect away if we're currently on the search page
+      if (window.location.pathname === '/search') {
+        navigate('/products');
+      }
     }
   }, [debouncedQuery, dispatch, navigate]);
 
+  // Submit on Enter / 🔍 button press
   const handleSearch = (e) => {
     e.preventDefault();
     if (query.trim()) {
       dispatch(setSearchQuery(query));
       navigate('/search');
     }
+  };
+
+  // ✕ clear button — immediately wipes query and shows all products
+  const handleClearSearch = () => {
+    setQuery('');
+    dispatch(setSearchQuery(''));
+    navigate('/products');
   };
 
   const handleCategory = (cat) => {
@@ -59,7 +76,7 @@ const Navbar = () => {
           Shop<span>Zilla</span>
         </Link>
 
-        {/* Search */}
+        {/* Search bar */}
         <form className={styles.searchBar} onSubmit={handleSearch}>
           <input
             type="text"
@@ -67,12 +84,23 @@ const Navbar = () => {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
-          <button type="submit">🔍</button>
+          {/* Show ✕ clear button only when there is text */}
+          {query && (
+            <button
+              type="button"
+              className={styles.clearBtn}
+              onClick={handleClearSearch}
+              title="Clear search"
+            >
+              ✕
+            </button>
+          )}
+          <button type="submit" className={styles.searchBtn}>🔍</button>
         </form>
 
-        {/* Actions */}
+        {/* Nav actions */}
         <div className={styles.actions}>
-          {/* Account */}
+          {/* Account / user menu */}
           <div
             className={styles.userMenu}
             onMouseEnter={() => setUserMenu(true)}
@@ -90,7 +118,7 @@ const Navbar = () => {
             {currentUser && showUserMenu && (
               <div className={styles.dropdown}>
                 <div className={styles.dropItem} onClick={() => { navigate('/wishlist'); setUserMenu(false); }}>❤️ Wishlist</div>
-                <div className={styles.dropItem} onClick={() => { navigate('/orders'); setUserMenu(false); }}>📦 Orders</div>
+                <div className={styles.dropItem} onClick={() => { navigate('/orders');   setUserMenu(false); }}>📦 Orders</div>
                 <div className={styles.dropItem} onClick={handleLogout}>🚪 Logout</div>
               </div>
             )}
@@ -112,7 +140,7 @@ const Navbar = () => {
         </div>
       </nav>
 
-      {/* Category nav bar */}
+      {/* Category bar */}
       <div className={styles.catBar}>
         {CATEGORIES.map((cat) => (
           <button
