@@ -49,6 +49,30 @@
 }
 .searchBar button:hover { background: var(--accent); }
 
+/* ✕ clear button inside search bar */
+.clearBtn {
+  background: transparent !important;
+  color: #888 !important;
+  border: none;
+  padding: 0 10px !important;
+  font-size: 14px !important;
+  cursor: pointer;
+  transition: color .2s !important;
+  flex-shrink: 0;
+}
+.clearBtn:hover { color: var(--text) !important; background: transparent !important; }
+
+.searchBtn {
+  background: var(--accent2);
+  color: #fff;
+  border: none;
+  padding: 0 16px;
+  font-size: 18px;
+  transition: background .2s;
+  flex-shrink: 0;
+}
+.searchBtn:hover { background: var(--accent); }
+
 .actions {
   display: flex;
   align-items: center;
