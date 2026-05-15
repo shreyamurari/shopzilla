@@ -40,7 +40,7 @@ const Navbar = () => {
     }
   }, [debouncedQuery, dispatch, navigate]);
 
-  // Submit on Enter / 🔍 button press
+  // Submit on Enter / search button press
   const handleSearch = (e) => {
     e.preventDefault();
     if (query.trim()) {
